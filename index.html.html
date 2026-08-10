@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Examen en línea — Procesamiento de Lenguaje Natural</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#667085;--accent:#6c4cf1;--accent2:#4b2bd6;--danger:#c62828}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);user-select:none;-webkit-user-select:none}
+header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:28px 18px}
+.wrap{max-width:900px;margin:auto}
+h1{margin:0 0 8px;font-size:27px}
+.subtitle{opacity:.92}
+.info{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.badge{background:rgba(255,255,255,.15);padding:8px 12px;border-radius:999px;font-size:14px}
+main{padding:24px 14px 90px}
+.card{background:var(--card);border-radius:16px;padding:24px;margin:0 auto 18px;box-shadow:0 5px 18px rgba(16,24,40,.08)}
+.progress{height:10px;background:#e8eaf0;border-radius:20px;overflow:hidden;margin:10px 0 22px}
+.progress>div{height:100%;background:var(--accent);width:0}
+.question{font-size:18px;line-height:1.5;font-weight:700;margin-bottom:16px}
+.option{display:block;padding:13px 14px;margin:10px 0;border:1px solid #d9dce5;border-radius:11px;cursor:pointer;background:#fff}
+.option:hover{border-color:var(--accent)}
+.option input{margin-right:10px}
+button{border:0;border-radius:10px;padding:13px 20px;font-weight:700;cursor:pointer}
+.primary{background:var(--accent);color:white}
+.secondary{background:#eef0f5;color:#222}
+.actions{display:flex;gap:10px;justify-content:space-between;align-items:center}
+#timer{font-size:21px;font-weight:800}
+.timer-danger{color:var(--danger)}
+input[type=text]{width:100%;padding:13px;border:1px solid #cfd3dc;border-radius:10px;font-size:16px}
+.hidden{display:none!important}
+.result{text-align:center}
+.score{font-size:42px;font-weight:900;color:var(--accent)}
+.small{color:var(--muted);font-size:14px;line-height:1.5}
+.notice{background:#fff8e1;border-left:5px solid #f2b705;padding:12px 14px;border-radius:8px;margin-bottom:18px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
+</head>
+<body oncontextmenu="return false" ondragstart="return false" onselectstart="return false">
+<header>
+<div class="wrap">
+<h1>Examen en línea: Procesamiento de Lenguaje Natural</h1>
+<div class="subtitle">Evaluación de análisis y aplicación real del PLN</div>
+<div class="info"><span class="badge">20 preguntas</span><span class="badge">Selección múltiple</span><span class="badge">Tiempo: 25 minutos</span></div>
+</div>
+</header>
+
+<main class="wrap">
+<section id="start" class="card">
+<h2>Datos del estudiante</h2>
+<p class="small">Escribe tu nombre antes de iniciar. El examen tiene un solo intento y el tiempo comienza al presionar «Iniciar examen».</p>
+<div class="notice"><b>Importante:</b> no se permite seleccionar ni copiar el texto del examen. El sistema también bloquea el menú contextual y atajos habituales de copia.</div>
+<input id="studentName" type="text" autocomplete="off" placeholder="Nombre y apellidos">
+<br><br>
+<button class="primary" onclick="startExam()">Iniciar examen</button>
+</section>
+
+<section id="exam" class="hidden">
+<div class="card">
+<div class="actions"><strong id="counter">Pregunta 1 de 20</strong><span id="timer">25:00</span></div>
+<div class="progress"><div id="progressBar"></div></div>
+</div>
+<div id="questionCard" class="card"></div>
+<div class="card actions">
+<button class="secondary" id="prevBtn" onclick="prevQuestion()">Anterior</button>
+<button class="primary" id="nextBtn" onclick="nextQuestion()">Siguiente</button>
+</div>
+</section>
+
+<section id="result" class="card result hidden">
+<h2>Examen finalizado</h2>
+<div class="score" id="score"></div>
+<p id="resultText"></p>
+<p class="small">Presenta esta pantalla al docente si se requiere evidencia del resultado. La calificación se calculó automáticamente.</p>
+<button class="secondary" onclick="location.reload()">Cerrar</button>
+</section>
+</main>
+<footer>Evaluación académica · PLN</footer>
+
+<script>
+const QUESTIONS = [{"id": 1, "q": "Un docente recibe 300 comentarios escritos de estudiantes sobre su asignatura y necesita identificar los principales problemas mencionados. ¿Cuál sería la aplicación del PLN más pertinente?", "options": ["Convertir todos los comentarios a formato PDF.", "Analizar automáticamente los textos para identificar patrones, temas y opiniones recurrentes.", "Eliminar los comentarios que tengan errores ortográficos.", "Sustituir completamente al docente en la interpretación de los resultados."], "answer": 1}, {"id": 2, "q": "Un sistema de PLN clasifica como negativa la frase: *“El curso fue difícil, pero aprendí muchísimo y el profesor explicó muy bien.”* ¿Cuál es la principal dificultad que evidencia este caso?", "options": ["El sistema no puede almacenar textos largos.", "El sistema puede tener dificultades para interpretar correctamente el contexto y la relación entre las expresiones.", "El PLN solamente funciona con números.", "El problema se debe exclusivamente a la velocidad del computador."], "answer": 1}, {"id": 3, "q": "Una universidad desea utilizar PLN para analizar respuestas abiertas de una evaluación docente. ¿Cuál sería la decisión más adecuada?", "options": ["Utilizar exclusivamente el resultado automático para despedir docentes.", "Utilizar PLN como herramienta de apoyo para identificar patrones que posteriormente sean interpretados por personas.", "Eliminar las respuestas que contengan opiniones negativas.", "Utilizar únicamente las palabras más repetidas."], "answer": 1}, {"id": 4, "q": "Un docente de Programación quiere aplicar PLN en su asignatura. ¿Cuál de las siguientes propuestas representa mejor una aplicación real?", "options": ["Utilizar PLN para analizar comentarios de estudiantes y detectar dificultades recurrentes en determinados temas.", "Utilizar PLN únicamente para cambiar el color de las diapositivas.", "Utilizar PLN para reemplazar el lenguaje de programación.", "Utilizar PLN exclusivamente para realizar operaciones matemáticas."], "answer": 0}, {"id": 5, "q": "Un docente recibe cientos de respuestas textuales y quiere conocer cuáles son los temas que generan mayor dificultad. ¿Qué estrategia sería más coherente con el uso del PLN?", "options": ["Leer únicamente las primeras diez respuestas.", "Analizar los textos para encontrar patrones y temas recurrentes.", "Ordenar las respuestas alfabéticamente.", "Eliminar las respuestas que tengan palabras repetidas."], "answer": 1}, {"id": 6, "q": "Una institución implementa un chatbot académico para responder preguntas frecuentes de los estudiantes. Después de un tiempo, los estudiantes comienzan a formular preguntas de diferentes maneras para referirse al mismo tema. ¿Qué aspecto del PLN resulta especialmente importante?", "options": ["La capacidad del sistema para procesar e interpretar diferentes expresiones lingüísticas.", "La cantidad de memoria RAM del estudiante.", "El diseño gráfico de la interfaz exclusivamente.", "La impresión de las preguntas en papel."], "answer": 0}, {"id": 7, "q": "Un docente afirma: *“Como el PLN puede analizar textos automáticamente, ya no necesitamos que los docentes revisen las respuestas de los estudiantes.”* ¿Cuál es la mejor valoración?", "options": ["Es correcta porque el PLN comprende perfectamente cualquier texto.", "Es correcta únicamente cuando los textos tienen más de 500 palabras.", "Es incorrecta porque el procesamiento automático puede requerir interpretación y supervisión humana.", "Es incorrecta porque el PLN solamente puede procesar imágenes."], "answer": 2}, {"id": 8, "q": "Dos estudiantes escriben:", "options": ["Podría interpretar incorrectamente la percepción de los estudiantes al ignorar el contexto completo.", "No podría identificar ninguna palabra.", "Automáticamente comprendería las emociones de ambos estudiantes.", "Transformaría las opiniones en datos numéricos exactos."], "answer": 0}, {"id": 9, "q": "Una universidad desea implementar PLN para analizar las opiniones de los estudiantes sobre diferentes asignaturas. ¿Cuál sería el primer paso más razonable?", "options": ["Tomar decisiones administrativas inmediatamente.", "Determinar qué información se desea obtener de los textos y qué datos serán analizados.", "Eliminar todas las opiniones negativas.", "Sustituir las encuestas tradicionales sin realizar pruebas."], "answer": 1}, {"id": 10, "q": "Un sistema de PLN identifica que las palabras *“examen”*, *“tiempo”*, *“difícil”* y *“ejercicios”* aparecen frecuentemente en los comentarios de una asignatura. ¿Qué debería hacer el docente para obtener una conclusión pedagógica válida?", "options": ["Asumir automáticamente que el examen fue injusto.", "Analizar el contexto en el que aparecen esas palabras y relacionarlas con las opiniones expresadas.", "Eliminar las palabras repetidas.", "Concluir que todos los estudiantes tuvieron exactamente el mismo problema."], "answer": 1}, {"id": 11, "q": "Una institución desea utilizar PLN para mejorar la docencia universitaria. ¿Cuál de las siguientes situaciones representa mejor el propósito planteado en el módulo?", "options": ["Utilizar PLN únicamente para automatizar tareas administrativas.", "Aplicar técnicas de PLN para obtener información útil que apoye los procesos de enseñanza y aprendizaje.", "Sustituir completamente las metodologías docentes.", "Utilizar PLN solamente para crear documentos."], "answer": 1}, {"id": 12, "q": "Un docente quiere determinar si sus estudiantes están teniendo dificultades con un determinado tema utilizando sus comentarios escritos. ¿Qué resultado sería más útil?", "options": ["Saber únicamente cuántas palabras escribió cada estudiante.", "Identificar patrones y dificultades comunes presentes en los textos.", "Saber cuál estudiante escribió primero.", "Conocer solamente el tamaño de los archivos."], "answer": 1}, {"id": 13, "q": "Un sistema de PLN analiza las respuestas de 500 estudiantes y determina que el 70 % tiene una percepción negativa de una asignatura. Sin embargo, al revisar una muestra de respuestas, el docente descubre que muchas expresiones fueron interpretadas fuera de contexto. ¿Cuál debería ser la reacción más adecuada?", "options": ["Publicar inmediatamente el resultado porque fue generado automáticamente.", "Descartar completamente el PLN porque ninguna herramienta automática es útil.", "Revisar los datos, el procesamiento y los criterios utilizados para interpretar los textos antes de tomar decisiones.", "Modificar las respuestas de los estudiantes para que coincidan con el resultado."], "answer": 2}, {"id": 14, "q": "Una universidad quiere implementar una solución de PLN para detectar las principales necesidades académicas de sus estudiantes. ¿Cuál propuesta demuestra mayor comprensión de una aplicación real?", "options": ["Recopilar textos → procesarlos → identificar patrones → interpretar resultados → tomar decisiones pedagógicas.", "Recopilar textos → eliminar los negativos → generar un promedio.", "Recopilar textos → contar caracteres → asignar calificaciones.", "Recopilar textos → convertirlos a PDF → archivarlos."], "answer": 0}, {"id": 15, "q": "Un docente utiliza PLN para analizar comentarios estudiantiles y descubre que la palabra *“difícil”* aparece con mucha frecuencia. ¿Por qué sería incorrecto concluir automáticamente que la asignatura debe modificarse?", "options": ["Porque la frecuencia de una palabra no necesariamente representa por sí sola la intención o significado completo del estudiante.", "Porque el PLN no puede trabajar con palabras.", "Porque las palabras no pueden analizarse mediante computadoras.", "Porque los estudiantes nunca utilizan correctamente la palabra *“difícil”*."], "answer": 0}, {"id": 16, "q": "Un sistema de PLN debe analizar las respuestas: *“El profesor no explicó mal el tema”* y *“El profesor explicó mal el tema”*. ¿Qué desafío representa principalmente esta situación?", "options": ["La necesidad de considerar estructuras lingüísticas y contexto para interpretar correctamente el significado.", "La imposibilidad de almacenar las frases.", "La necesidad de convertir las frases en imágenes.", "La falta de conexión a Internet del estudiante."], "answer": 0}, {"id": 17, "q": "Una universidad decide implementar PLN únicamente porque “es una tecnología moderna”. ¿Cuál sería la principal debilidad de esta decisión?", "options": ["No existe un problema o necesidad pedagógica claramente definido que justifique su aplicación.", "El PLN solamente puede utilizarse en empresas privadas.", "La tecnología no puede procesar información académica.", "Los docentes no pueden utilizar herramientas tecnológicas."], "answer": 0}, {"id": 18, "q": "Un docente quiere aplicar PLN, pero antes necesita determinar qué información puede obtener de los textos de sus estudiantes. ¿Cuál sería la pregunta más importante?", "options": ["¿Qué problema educativo quiero resolver mediante el análisis de lenguaje?", "¿Qué color tendrá la interfaz?", "¿Qué tamaño tendrá el computador?", "¿Cuántas páginas tendrá el informe final?"], "answer": 0}, {"id": 19, "q": "Un sistema identifica correctamente palabras frecuentes, pero no distingue entre una crítica constructiva y una opinión negativa. ¿Qué conclusión es más apropiada?", "options": ["Identificar palabras es suficiente para comprender cualquier texto.", "El análisis del lenguaje requiere considerar más elementos que la simple frecuencia de palabras.", "El sistema debe eliminar las opiniones negativas.", "La solución consiste en aumentar el tamaño de la pantalla."], "answer": 1}, {"id": 20, "q": "**Caso integrador:** Un docente universitario desea utilizar PLN para analizar 1,000 comentarios de estudiantes y mejorar su asignatura. ¿Cuál de las siguientes estrategias refleja mejor una aplicación analítica del PLN?", "options": ["Contar las palabras y utilizar las cinco más frecuentes como base para modificar el curso.", "Procesar los comentarios, identificar patrones y temas, analizar el contexto, interpretar los resultados y utilizarlos como apoyo para decisiones pedagógicas.", "Introducir los comentarios en un sistema y aceptar automáticamente todas sus conclusiones.", "Seleccionar únicamente los comentarios positivos para evitar sesgos."], "answer": 1}];
+const TOTAL = QUESTIONS.length;
+const EXAM_MINUTES = 25;
+let order=[], current=0, answers={}, secondsLeft=EXAM_MINUTES*60, timerId=null, started=false, student="";
+
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a;
+}
+function startExam(){
+  student=document.getElementById('studentName').value.trim();
+  if(!student){alert('Escribe tu nombre y apellidos para iniciar.');return;}
+  order=shuffle([...Array(TOTAL).keys()]);
+  started=true;
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  render();
+  timerId=setInterval(tick,1000);
+}
+function tick(){
+  secondsLeft--;
+  updateTimer();
+  if(secondsLeft<=0){clearInterval(timerId);finishExam(true);}
+}
+function updateTimer(){
+  const el=document.getElementById('timer');
+  const m=Math.floor(secondsLeft/60), s=secondsLeft%60;
+  el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  if(secondsLeft<=300) el.classList.add('timer-danger');
+}
+function render(){
+  const qi=order[current], q=QUESTIONS[qi];
+  document.getElementById('counter').textContent=`Pregunta ${current+1} de ${TOTAL}`;
+  document.getElementById('progressBar').style.width=`${((current+1)/TOTAL)*100}%`;
+  let options=q.options.map((o,i)=>({o,i}));
+  shuffle(options);
+  const saved=answers[qi];
+  let h=`<div class="question">${escapeHTML(q.q)}</div>`;
+  options.forEach(x=>{
+    const checked=saved===x.i?' checked':'';
+    h+=`<label class="option"><input type="radio" name="q" value="${x.i}" ${checked} onchange="saveAnswer(${qi},${x.i})"> ${String.fromCharCode(65+x.i)}) ${escapeHTML(x.o)}</label>`;
+  });
+  document.getElementById('questionCard').innerHTML=h;
+  document.getElementById('prevBtn').disabled=current===0;
+  document.getElementById('nextBtn').textContent=current===TOTAL-1?'Finalizar examen':'Siguiente';
+}
+function saveAnswer(qi,ans){answers[qi]=ans}
+function nextQuestion(){
+  if(current===TOTAL-1){finishExam(false);return;}
+  current++; render();
+}
+function prevQuestion(){if(current>0){current--;render()}}
+function finishExam(auto){
+  clearInterval(timerId);
+  let correct=0;
+  QUESTIONS.forEach((q,i)=>{if(answers[i]===q.answer)correct++});
+  const pct=Math.round(correct/TOTAL*100);
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('score').textContent=`${correct}/${TOTAL} — ${pct}%`;
+  document.getElementById('resultText').textContent=
+    `${student}, obtuviste ${correct} respuestas correctas. ${auto?'El tiempo se agotó y el examen fue enviado automáticamente.':'El examen fue enviado correctamente.'}`;
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&['c','x','a','u','s','p'].includes(e.key.toLowerCase())) e.preventDefault();
+  if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(e.key.toLowerCase()))) e.preventDefault();
+});
+document.addEventListener('copy',e=>e.preventDefault());
+document.addEventListener('cut',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>e.preventDefault());
+</script>
+</body>
+</html>
